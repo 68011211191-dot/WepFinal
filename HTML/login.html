@@ -12,7 +12,6 @@
 <body>
 
   <header class="header">
-    <a class="login-pill" href="Adminlogin.html"><span class="logo" aria-hidden="true"></span>เข้าสู่ระบบ</a>
     <h1 class="title">ระบบติดตามสถานะการส่งเอกสาร <span>กยศ.</span></h1>
     <p class="faculty">- คณะวิทยาการสารสนเทศ -</p>
   </header>
@@ -22,14 +21,14 @@
       <h2 class="heading">ตรวจสอบสถานะการส่งเอกสาร</h2>
       <p class="instruction">กรอกรหัสนิสิต 11 หลัก เพื่อตรวจสอบสถานะล่าสุด</p>
 
-      <form id="loginForm" action="Show_status.html" method="get">
-        <label class="field" id="field">
-          <input id="studentId" name="studentId" type="text" inputmode="numeric"
+      <form action="Show_status.html" method="get">
+        <label class="field">
+          <input name="studentId" type="text" inputmode="numeric"
                  autocomplete="off" maxlength="11" minlength="11" pattern="[0-9]{11}" title="รหัสนิสิตต้องเป็นตัวเลข 11 ตัว ไม่มีเว้นวรรคหรืออักขระพิเศษ" spellcheck="false" enterkeyhint="search" aria-label="รหัสนิสิต 11 หลัก"
                  placeholder="รหัสนิสิต 11 หลัก" required />
         </label>
 
-        <button class="btn-submit" id="submitBtn" type="submit">
+        <button class="btn-submit" type="submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>
           </svg>
@@ -37,8 +36,8 @@
         </button>
 
         <ul class="hints">
-          <li id="ruleStudent">*รหัสนิสิตต้องมีตัวเลข 11 ตัว</li>
-          <li id="ruleChars">*ห้ามมีเว้นวรรคและตัวอักษรพิเศษ</li>
+          <li>*รหัสนิสิตต้องมีตัวเลข 11 ตัว</li>
+          <li>*ห้ามมีเว้นวรรคและตัวอักษรพิเศษ</li>
         </ul>
       </form>
     </section>
