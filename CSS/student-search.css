@@ -91,7 +91,7 @@ main {
 
 .btn-submit {
   display: flex; align-items: center; justify-content: center; gap: .625rem;
-  width: 100%; min-height: 3.5rem; margin-top: 1rem; padding: 0 1.5rem;
+  width: 100%; min-height: 3.5rem; margin-top: 1.25rem; padding: 0 1.5rem;
   border: 0; border-radius: 999px;
   background: var(--indigo); color: #fff;
   font: 500 1.125rem Prompt, sans-serif; white-space: nowrap;
@@ -104,11 +104,27 @@ main {
 .btn-submit:disabled { opacity: .6; cursor: wait; }
 @media (hover: hover) { .btn-submit:hover { background: #2a0fa6; } }
 
-.hints { margin: 1.25rem 0 0; padding: 0 0 0 1.25rem; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
-.hints li.ok { color: #0a7a26; }
+/* เงื่อนไขการกรอก: วงกลมว่าง = ยังไม่ครบ, เครื่องหมายถูก = ผ่านแล้ว (.ok ใส่โดย JS) */
+.hints { list-style: none; margin: .875rem 0 0; padding: 0; display: grid; gap: .375rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.hints li { position: relative; padding-left: 1.75rem; transition: color .2s; }
+.hints li::before {
+  content: ""; position: absolute; left: 0; top: .125rem;
+  width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  border: 1.5px solid #8fa6c8; background: #fff;
+  transition: background .2s, border-color .2s;
+}
+.hints li.ok { color: #0a6b22; }
+.hints li.ok::before { border-color: #16853a; background: #16853a; }
+.hints li.ok::after {
+  content: ""; position: absolute; left: .4rem; top: .3rem;
+  width: .3rem; height: .55rem;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.count { margin-left: .25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 
 /* ข้อความจาก JS (เตรียมไว้ให้ทีมหลังบ้าน) */
 .error { margin: .5rem 0 0; color: var(--red); font-size: .9375rem; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.error:empty { margin: 0; }
 .result { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: .875rem; background: #eaf3ff; color: var(--navy); overflow-wrap: anywhere; }
 
 /* ---------- ส่วนท้าย ---------- */
