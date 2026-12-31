@@ -2,6 +2,7 @@
 const ID_LENGTH = 11;
 const idInput = document.getElementById("studentId");
 const idError = document.getElementById("idError");
+const loading = document.getElementById("loading");
 
 // เลขไทย ๐-๙ แปลงเป็น 0-9 แล้วตัดอักขระอื่นทิ้ง
 function onlyDigits(text) {
@@ -44,4 +45,25 @@ idInput.addEventListener("input", (event) => {
 });
 idInput.addEventListener("compositionend", cleanInput);
 // กดย้อนกลับมาหน้านี้แล้วเบราว์เซอร์อาจเติมรหัสเดิมไว้ ให้เงื่อนไขตรงกับค่าในช่อง
-window.addEventListener("pageshow", cleanInput);
+window.addEventListener("pageshow", () => {
+  loading.close();
+  cleanInput();
+});
+
+// ---------- หน้าต่างโหลดเมื่อกด "ตรวจสอบสถานะ" ----------
+// ตอนนี้ยังไม่ต่อฐานข้อมูล จึงหน่วงเวลาไว้ให้เห็นหน้าต่างโหลดก่อนไปหน้าสถานะ
+// เมื่อดึงข้อมูลจริงแล้ว ให้รอผลจากฐานข้อมูลแทนการหน่วงเวลานี้
+const LOADING_MS = 1200;
+let loadingTimer;
+
+// เหตุการณ์ submit เกิดเฉพาะเมื่อกรอกครบ 11 หลักแล้ว (เบราว์เซอร์ตรวจ pattern ให้ก่อน)
+idInput.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (loading.open) return;
+  document.getElementById("loadingId").textContent = idInput.value;
+  loading.showModal();
+  loadingTimer = setTimeout(() => idInput.form.submit(), LOADING_MS);
+});
+
+// กด Esc เพื่อยกเลิกได้
+loading.addEventListener("close", () => clearTimeout(loadingTimer));
